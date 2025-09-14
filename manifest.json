@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Button Clicker",
+  "version": "1.0",
+  "description": "A browser extension to automate button clicks on a series of pages.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  }
+}
