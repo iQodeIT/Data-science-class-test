@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinGenius Creator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="controls-container">
+            <h1>PinGenius Creator</h1>
+            <div class="input-group">
+                <label for="topic-input">Topic (Internal Tagging/Organization)</label>
+                <input type="text" id="topic-input" maxlength="100" placeholder="e.g., 'Dog Training'">
+            </div>
+            <div class="input-group">
+                <label for="headline-input">Headline</label>
+                <input type="text" id="headline-input" maxlength="70" placeholder="e.g., '5 Easy Tricks to Teach Your Puppy'">
+            </div>
+            <div class="input-group">
+                <label for="main-text-input">Main Pin Text</label>
+                <textarea id="main-text-input" maxlength="180" rows="4" placeholder="e.g., 'Master these simple commands...'"></textarea>
+            </div>
+            <div class="input-group">
+                <label for="pro-tip-input">Pro-Tip/Fact</label>
+                <div class="pro-tip-group">
+                    <select id="pro-tip-label">
+                        <option value="Pro-Tip">Pro-Tip</option>
+                        <option value="Did You Know?">Did You Know?</option>
+                    </select>
+                    <input type="text" id="pro-tip-input" maxlength="120" placeholder="e.g., 'Consistency is key!'">
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="cta-input">Call to Action (CTA)</label>
+                <input type="text" id="cta-input" maxlength="90" placeholder="e.g., 'Click to Read More!'">
+            </div>
+
+            <hr>
+            <div class="customization-section">
+                <h2>Background</h2>
+                <div class="input-group">
+                    <label for="bg-color-picker">Background Color</label>
+                    <input type="color" id="bg-color-picker" value="#dddddd">
+                </div>
+                <div class="input-group">
+                    <label for="bg-image-picker">Background Image</label>
+                    <input type="file" id="bg-image-picker" accept="image/*">
+                </div>
+            </div>
+
+            <hr>
+            <div class="customization-section">
+                <h2>Text Styles</h2>
+
+                <div class="text-style-group">
+                    <h3>Headline</h3>
+                    <div class="style-controls">
+                        <div class="input-group-small">
+                            <label>Color</label>
+                            <input type="color" id="headline-color-picker" value="#ffffff">
+                        </div>
+                        <div class="input-group-large">
+                            <label>Font Size (<span id="headline-size-value">35</span>px)</label>
+                            <input type="range" id="headline-size-slider" min="20" max="80" value="35">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-style-group">
+                    <h3>Main Text</h3>
+                     <div class="style-controls">
+                        <div class="input-group-small">
+                            <label>Color</label>
+                            <input type="color" id="main-text-color-picker" value="#ffffff">
+                        </div>
+                        <div class="input-group-large">
+                            <label>Font Size (<span id="main-text-size-value">18</span>px)</label>
+                            <input type="range" id="main-text-size-slider" min="12" max="40" value="18">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-style-group">
+                    <h3>Pro-Tip/Fact</h3>
+                     <div class="style-controls">
+                        <div class="input-group-small">
+                            <label>Color</label>
+                            <input type="color" id="pro-tip-color-picker" value="#000000">
+                        </div>
+                        <div class="input-group-large">
+                            <label>Font Size (<span id="pro-tip-size-value">16</span>px)</label>
+                            <input type="range" id="pro-tip-size-slider" min="10" max="30" value="16">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-style-group">
+                    <h3>Call to Action</h3>
+                     <div class="style-controls">
+                        <div class="input-group-small">
+                            <label>Color</label>
+                            <input type="color" id="cta-color-picker" value="#ffffff">
+                        </div>
+                        <div class="input-group-large">
+                            <label>Font Size (<span id="cta-size-value">22</span>px)</label>
+                            <input type="range" id="cta-size-slider" min="14" max="50" value="22">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+            <div class="export-section">
+                <button id="export-btn" class="btn-primary">Export as PNG</button>
+            </div>
+        </div>
+        <div class="preview-container">
+            <div id="pin-preview">
+                <div id="headline-preview" class="text-preview">Your Headline</div>
+                <div id="main-text-preview" class="text-preview">Your main pin text goes here. It can be a short sentence or two.</div>
+                <div id="pro-tip-preview" class="text-preview">
+                    <span id="pro-tip-label-preview">Pro-Tip:</span>
+                    <span id="pro-tip-text-preview">This is an amazing pro-tip!</span>
+                </div>
+                <div id="cta-preview" class="text-preview">Call to Action</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
